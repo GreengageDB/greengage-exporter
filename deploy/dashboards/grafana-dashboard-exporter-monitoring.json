@@ -1695,7 +1695,7 @@
         "name": "cluster_name",
         "options": [],
         "query": {
-          "query": "label_values(greengage_up{cluster_name=~\".*\"}, cluster_name)",
+          "query": "label_values(greengage_up, cluster_name)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
