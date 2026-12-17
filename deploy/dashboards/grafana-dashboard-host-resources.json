@@ -472,7 +472,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "(avg by (cluster_name, hostname, resourceGroupName) (greengage_host_mem_usage_mb{cluster_name=~\"$cluster_name\",instance=~\"$instance\",hostname=~\"$hostname\",resourceGroupName=~\"$resource_group\"}) / on (cluster_name, hostname, resourceGroupName) max by (cluster_name, hostname, resourceGroupName) (greengage_host_gp_vmem_protect_limit_per_host_mb{cluster_name=~\"$cluster_name\",instance=~\"$instance\",hostname=~\"$hostname\",resourceGroupName=~\"$resource_group\"})) / on (cluster_name, resourceGroupName) group_left() (max by (cluster_name, resourceGroupName) (greengage_host_mem_limit_percent_value{cluster_name=~\"$cluster_name\",instance=~\"$instance\",resourceGroupName=~\"$resource_group\"}) / 100) * 100 > 0",
+          "expr": "avg by (cluster_name, hostname, resourceGroupName) (greengage_host_mem_usage_mb{cluster_name=~\"$cluster_name\", instance=~\"$instance\", hostname=~\"$hostname\", resourceGroupName=~\"$resource_group\"}) / on (cluster_name, hostname, resourceGroupName) max by (cluster_name, hostname, resourceGroupName) (greengage_host_rg_memory_limit_per_host_mb{cluster_name=~\"$cluster_name\", instance=~\"$instance\", hostname=~\"$hostname\", resourceGroupName=~\"$resource_group\"} > 0) * 100 > 0",
           "legendFormat": "{{hostname}} - {{resourceGroupName}} - Usage/Limit",
           "refId": "B"
         }
@@ -773,9 +773,18 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "greengage_host_mem_usage_mb{cluster_name=~\"$cluster_name\", instance=~\"$instance\", hostname=~\"$hostname\", resourceGroupName=~\"$resource_group\"} and on (cluster_name, instance, resourceGroupName)(greengage_host_mem_limit_percent{cluster_name=~\"$cluster_name\", instance=~\"$instance\", resourceGroupName=~\"$resource_group\"} != 0)",
+          "expr": "greengage_host_mem_usage_mb{cluster_name=~\"$cluster_name\", instance=~\"$instance\", hostname=~\"$hostname\", resourceGroupName=~\"$resource_group\"} and on (cluster_name, instance, resourceGroupName)(greengage_host_mem_limit_percent{cluster_name=~\"$cluster_name\", instance=~\"$instance\", resourceGroupName=~\"$resource_group\"} > 0)",
           "legendFormat": "{{hostname}} - {{resourceGroupName}} ",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "greengage_host_mem_usage_mb{cluster_name=~\"$cluster_name\", instance=~\"$instance\", hostname=~\"$hostname\", resourceGroupName=~\"$resource_group\"} and on (cluster_name, instance, resourceGroupName)(greengage_host_mem_limit_mb{cluster_name=~\"$cluster_name\", instance=~\"$instance\", resourceGroupName=~\"$resource_group\"} > 0)",
+          "legendFormat": "{{hostname}} - {{resourceGroupName}} ",
+          "refId": "B"
         }
       ],
       "title": "Memory Usage by Host and Resource Group (with Limits)",
