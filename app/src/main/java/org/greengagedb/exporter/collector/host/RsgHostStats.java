@@ -33,8 +33,7 @@ public record RsgHostStats(
             int cpuUsage,
             int memoryUsage,
             int cpuRateLimit,
-            int memoryLimit,
-            HostMemoryLimit hostMemoryLimit
+            double hostMemoryLimit
     ) {
         public static HostValues of(RsgHostValues values) {
             return new HostValues(
@@ -43,8 +42,7 @@ public record RsgHostStats(
                     values.cpuUsage(),
                     values.memoryUsage(),
                     values.cpuRateLimit(),
-                    values.memoryLimit(),
-                    values.hostMemoryLimit()
+                    values.memoryLimits().hostMemoryLimit()
             );
         }
     }
@@ -54,7 +52,7 @@ public record RsgHostStats(
             int numRunning,
             int numQueueing,
             int cpuRateLimit,
-            int memoryLimit
+            double rgMemoryLimit
     ) {
         public static RsgValues of(RsgHostValues values) {
             return new RsgValues(
@@ -62,7 +60,7 @@ public record RsgHostStats(
                     values.numRunning(),
                     values.numQueueing(),
                     values.cpuRateLimit(),
-                    values.memoryLimit()
+                    values.memoryLimits().rgMemoryLimit()
             );
         }
     }
