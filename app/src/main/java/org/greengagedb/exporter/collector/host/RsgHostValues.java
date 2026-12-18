@@ -22,7 +22,8 @@ public record RsgHostValues(
         int numQueueing,
         int cpuRateLimit,
         int cpuUsage,
-        int memoryLimit,
-        int memoryUsage
+        int memoryUsage,
+        MemoryLimits memoryLimits
 ) {
 }
+
