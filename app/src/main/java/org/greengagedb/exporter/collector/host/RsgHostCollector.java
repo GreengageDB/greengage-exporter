@@ -96,7 +96,7 @@ public class RsgHostCollector extends AbstractEntityCollector<RsgKey, RsgHostSta
                    cfg.cpu_max_percent::int             AS cpu_rate_limit,
                    COALESCE(ROUND(h.cpu_usage)::int, 0) AS cpu_usage,
                    cfg.memory_limit::int                AS memory_limit,
-                   COALESCE(h.memory_usage::int, 0)     AS memory_usage,
+                   COALESCE(h.memory_usage, 0.0)        AS memory_usage,
                    hs.active_segment_count              AS active_segment_count
             FROM gp_toolkit.gp_resgroup_status g
                      JOIN pg_resgroup r ON g.groupid = r.oid
@@ -140,7 +140,7 @@ public class RsgHostCollector extends AbstractEntityCollector<RsgKey, RsgHostSta
                         rs.getInt("num_queueing"),
                         rs.getInt("cpu_rate_limit"),
                         rs.getInt("cpu_usage"),
-                        rs.getInt("memory_usage"),
+                        rs.getDouble("memory_usage"),
                         memoryLimitsProvider.getMemoryLimits(rs, hostMemoryLimits)
                 );
                 var hostKey = new RsgKey(RsgKey.GroupType.HOST, stats.hostname() + ":" + stats.resourceGroupName());

@@ -31,7 +31,7 @@ public record RsgHostStats(
             String resourceGroupName,
             String hostname,
             int cpuUsage,
-            int memoryUsage,
+            double memoryUsage,
             int cpuRateLimit,
             double hostMemoryLimit
     ) {
