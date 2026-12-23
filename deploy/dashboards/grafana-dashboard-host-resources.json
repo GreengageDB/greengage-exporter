@@ -429,7 +429,8 @@
               }
             ]
           },
-          "unit": "percent"
+          "unit": "percent",
+          "decimals": 2
         },
         "overrides": []
       },
@@ -465,6 +466,8 @@
           },
           "expr": "(avg by (cluster_name, hostname, resourceGroupName) (greengage_host_mem_usage_mb{cluster_name=~\"$cluster_name\",instance=~\"$instance\",hostname=~\"$hostname\",resourceGroupName=~\"$resource_group\"}) / on (cluster_name, resourceGroupName) group_left() (max by (cluster_name, resourceGroupName) (greengage_host_mem_limit_percent{cluster_name=~\"$cluster_name\",instance=~\"$instance\",resourceGroupName=~\"$resource_group\"} > 0) / 100) / on (cluster_name, hostname, resourceGroupName) max by (cluster_name, hostname, resourceGroupName) (greengage_host_gp_resource_group_memory_limit{cluster_name=~\"$cluster_name\",instance=~\"$instance\",hostname=~\"$hostname\",resourceGroupName=~\"$resource_group\"})) / on (cluster_name, hostname) group_left() max by (cluster_name, hostname) (label_replace(node_memory_CommitLimit_bytes{cluster_name=~\"$cluster_name\"} / 1024 / 1024, \"hostname\", \"$1\", \"instance\", \"([^.:]+)[.:].*\")) * 100 > 0",
           "legendFormat": "{{hostname}} - {{resourceGroupName}} - Usage/Limit",
+          "instant": true,
+          "range": false,
           "refId": "A"
         },
         {
@@ -474,6 +477,8 @@
           },
           "expr": "avg by (cluster_name, hostname, resourceGroupName) (greengage_host_mem_usage_mb{cluster_name=~\"$cluster_name\", instance=~\"$instance\", hostname=~\"$hostname\", resourceGroupName=~\"$resource_group\"}) / on (cluster_name, hostname, resourceGroupName) max by (cluster_name, hostname, resourceGroupName) (greengage_host_rg_memory_limit_per_host_mb{cluster_name=~\"$cluster_name\", instance=~\"$instance\", hostname=~\"$hostname\", resourceGroupName=~\"$resource_group\"} > 0) * 100 > 0",
           "legendFormat": "{{hostname}} - {{resourceGroupName}} - Usage/Limit",
+          "instant": true,
+          "range": false,
           "refId": "B"
         }
       ],
